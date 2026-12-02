@@ -1,6 +1,10 @@
 <!-- Header -->
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff003c,50:7209b7,100:0047ff&height=200&section=header&text=Navish%20Bharti&fontSize=64&fontColor=ffffff&fontAlignY=36&desc=CS%20student%20%26%20builder&descAlignY=58&descSize=18&animation=fadeIn" alt="Navish Bharti" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff003c,50:7209b7,100:0047ff&height=130&section=header" alt="" width="100%" />
+  <br />
+  <img src="assets/navish.png" width="170" alt="Navish Bharti" />
+  <h1>Navish Bharti</h1>
+  <b>CS student &amp; builder</b>
 </div>
 
 <div align="center">
