@@ -20,8 +20,8 @@ jobs:
         with:
           github_user_name: Navish-dev
           outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+            dist/github-snake.svg?color_snake=%23ff003c&color_dots=%23e8ecef,%23cdd3d8,%239aa3ad,%23575f68,%231f2328
+            dist/github-snake-dark.svg?color_snake=%23ff003c&color_dots=%231b2027,%232c333b,%23454e58,%238b949e,%23e6edf3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
