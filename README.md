@@ -70,6 +70,14 @@ Away from the browser, I've tinkered with Arduino, including a rain-sensing clot
 
 I write mostly Python and JavaScript. On the data side I use pandas, NumPy and scikit-learn; for interfaces, React, Streamlit and Leaflet. I test browser flows with Playwright and publish static sites with GitHub Pages and Vercel.
 
+## Contributions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Navish-dev/Navish-dev/output/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Navish-dev/Navish-dev/output/github-snake.svg">
+  <img alt="Contribution snake moving through the active days on my contribution graph" src="https://raw.githubusercontent.com/Navish-dev/Navish-dev/output/github-snake.svg" width="100%">
+</picture>
+
 ## Contact
 
 Email is the quickest way to reach me: [bhartinavish94@gmail.com](mailto:bhartinavish94@gmail.com). My [portfolio](https://navish-dev.github.io/) has my [résumé](https://navish-dev.github.io/Navish-Bharti-Resume.pdf) and more about the projects I've joined.
