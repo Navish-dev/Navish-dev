@@ -70,6 +70,14 @@ Away from the browser, I've tinkered with Arduino, including a rain-sensing clot
 
 I write mostly Python and JavaScript. On the data side I use pandas, NumPy and scikit-learn; for interfaces, React, Streamlit and Leaflet. I test browser flows with Playwright and publish static sites with GitHub Pages and Vercel.
 
+## GitHub activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
+  <img alt="GitHub activity card with contribution totals, current and longest streaks, most used languages and public repository statistics" src="assets/stats-light.svg" width="100%">
+</picture>
+
 ## Contributions
 
 <picture>
