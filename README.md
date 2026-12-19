@@ -17,13 +17,13 @@ I've been building HireBit, an interview prototype that asks follow-up questions
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/Navish-dev/PortScope">
+      <a href="https://navish-dev.github.io/PortScope/">
         <img src="assets/work-portscope.jpg" alt="PortScope dashboard showing a TCP port report and service breakdown" width="100%">
       </a>
       <p><strong>PortScope</strong><br>
       A React dashboard for reading TCP port scans and comparing two snapshots of local listening ports.</p>
       <p><em>React, Node.js, Python</em><br>
-      <a href="https://github.com/Navish-dev/PortScope">Source</a></p>
+      <a href="https://navish-dev.github.io/PortScope/">Live demo</a> · <a href="https://github.com/Navish-dev/PortScope">Source</a></p>
     </td>
     <td width="50%" valign="top">
       <a href="https://navish-dev.github.io/result-analysis/">
