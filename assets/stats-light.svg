@@ -9,10 +9,10 @@
 <text x="30" y="99" fill="#191917" font-family="Space Grotesk" font-size="50" font-weight="700" text-anchor="start">103</text>
 <text x="30" y="127" fill="#191917" font-family="DM Sans" font-size="15" font-weight="650" text-anchor="start">Total contributions</text>
 <text x="30" y="147" fill="#5d5e57" font-family="DM Sans" font-size="12" font-weight="500" text-anchor="start">since Jul 2025</text>
-<text x="322" y="99" fill="#f65020" font-family="Space Grotesk" font-size="50" font-weight="700" text-anchor="start">9</text>
+<text x="322" y="99" fill="#f65020" font-family="Space Grotesk" font-size="50" font-weight="700" text-anchor="start">9 days</text>
 <text x="322" y="127" fill="#191917" font-family="DM Sans" font-size="15" font-weight="650" text-anchor="start">Current streak</text>
-<text x="322" y="147" fill="#5d5e57" font-family="DM Sans" font-size="12" font-weight="500" text-anchor="start">as of 21 Dec</text>
-<text x="602" y="99" fill="#191917" font-family="Space Grotesk" font-size="50" font-weight="700" text-anchor="start">9</text>
+<text x="322" y="147" fill="#5d5e57" font-family="DM Sans" font-size="12" font-weight="500" text-anchor="start">13–21 Dec 2026</text>
+<text x="602" y="99" fill="#191917" font-family="Space Grotesk" font-size="50" font-weight="700" text-anchor="start">9 days</text>
 <text x="602" y="127" fill="#191917" font-family="DM Sans" font-size="15" font-weight="650" text-anchor="start">Longest streak</text>
 <text x="602" y="147" fill="#5d5e57" font-family="DM Sans" font-size="12" font-weight="500" text-anchor="start">13–21 Dec 2026</text>
 <line x1="294" y1="67" x2="294" y2="147" stroke="#d8d4ca" stroke-width="1.5"/>

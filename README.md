@@ -73,9 +73,9 @@ I write mostly Python and JavaScript. On the data side I use pandas, NumPy and s
 ## GitHub activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
-  <img alt="GitHub activity card with contribution totals, current and longest streaks, most used languages and public repository statistics" src="assets/stats-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Navish-dev/Navish-dev/main/assets/stats-dark.svg?v=71d58d0067f7">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Navish-dev/Navish-dev/main/assets/stats-light.svg?v=c50357c89abc">
+  <img alt="GitHub activity card with contribution totals, current and longest streaks, most used languages and public repository statistics" src="https://raw.githubusercontent.com/Navish-dev/Navish-dev/main/assets/stats-light.svg?v=c50357c89abc" width="100%">
 </picture>
 
 ## Contributions

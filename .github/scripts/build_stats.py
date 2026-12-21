@@ -3,12 +3,13 @@
 
 The script uses only the Python standard library. It reads public repository
 data from the GitHub REST API and the public contribution calendar, then writes
-two self-contained SVGs (light and dark) to assets/.
+two self-contained SVGs (light and dark) and updates their profile URLs.
 """
 
 from __future__ import annotations
 
 import base64
+import hashlib
 import html
 import json
 import os
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "assets"
 FONTS = Path(__file__).resolve().parent / "fonts"
 LOGIN = "Navish-dev"
+PROFILE_TZ = timezone(timedelta(hours=5, minutes=30))
 API = "https://api.github.com"
 USER_AGENT = "Navish-profile-stats"
 
@@ -170,8 +172,10 @@ def fetch_contributions(created: date, today: date) -> dict[date, int]:
                 continue
             if created <= day <= today:
                 counts[day] = count
-    if not counts:
-        raise RuntimeError("No contribution days were parsed from the public calendar")
+    # A missing cell is not an inactive day. Preserve the published cards if
+    # GitHub returns a partial calendar or changes the markup.
+    if len(counts) != (today - created).days + 1:
+        raise RuntimeError("Incomplete contribution calendar; keeping the previous cards")
     return counts
 
 
@@ -216,17 +220,13 @@ def plural(value: int, word: str) -> str:
     return word if value == 1 else word + "s"
 
 
-def short_date(day: date) -> str:
-    return f"{day.day} {day.strftime('%b')}"
-
-
 def month_year(day: date) -> str:
     return day.strftime("%b %Y")
 
 
 def date_range_short(start: date, end: date) -> str:
     if start == end:
-        return short_date(start)
+        return f"{start.day} {start.strftime('%b %Y')}"
     if start.year == end.year and start.month == end.month:
         return f"{start.day}\u2013{end.day} {end.strftime('%b %Y')}"
     if start.year == end.year:
@@ -312,12 +312,15 @@ def build_svg(theme_name: str, data: dict, counts: dict[date, int], today: date)
     parts.append(text(30, 127, "Total contributions", fill=ink, size=15, weight=650))
     parts.append(text(30, 147, f"since {month_year(created)}", fill=muted, size=12, weight=500))
 
-    parts.append(text(322, 99, str(streak["current"]), fill=accent, font="Space Grotesk", size=50, weight=700))
+    current = streak["current"]
+    parts.append(text(322, 99, f"{current} {plural(current, 'day')}", fill=accent, font="Space Grotesk", size=50, weight=700))
     parts.append(text(322, 127, "Current streak", fill=ink, size=15, weight=650))
-    current_note = f"as of {short_date(today)}" if streak["current"] else f"as of {short_date(today)}"
+    end = streak["current_end"]
+    current_note = date_range_short(end - timedelta(days=current - 1), end) if end else "No active streak"
     parts.append(text(322, 147, current_note, fill=muted, size=12, weight=500))
 
-    parts.append(text(602, 99, str(streak["longest"]), fill=ink, font="Space Grotesk", size=50, weight=700))
+    longest = streak["longest"]
+    parts.append(text(602, 99, f"{longest} {plural(longest, 'day')}", fill=ink, font="Space Grotesk", size=50, weight=700))
     parts.append(text(602, 127, "Longest streak", fill=ink, size=15, weight=650))
     longest_note = date_range_short(*streak["longest_range"]) if streak["longest_range"] else "no contributions yet"
     parts.append(text(602, 147, longest_note, fill=muted, size=12, weight=500))
@@ -370,16 +373,33 @@ def build_svg(theme_name: str, data: dict, counts: dict[date, int], today: date)
     return "\n".join(parts) + "\n"
 
 
+def update_card_urls() -> None:
+    # GitHub's /raw/ redirect strips query strings. Use the raw host directly
+    # so an updated SVG gets a new cache key without changing its filename.
+    readme = ROOT / "README.md"
+    source = readme.read_text(encoding="utf8")
+    for theme in ("light", "dark"):
+        name = f"stats-{theme}.svg"
+        version = hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()[:12]
+        base = f"https://raw.githubusercontent.com/{LOGIN}/{LOGIN}/main/assets/{name}"
+        pattern = rf'(?<=")(?:assets/{re.escape(name)}|{re.escape(base)})(?:\?v=[a-f0-9]+)?(?=")'
+        source, matches = re.subn(pattern, f"{base}?v={version}", source)
+        if matches != (2 if theme == "light" else 1):
+            raise RuntimeError(f"Unexpected README references to {name}")
+    readme.write_text(source, encoding="utf8", newline="\n")
+
+
 def main() -> int:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     profile = fetch_profile(token)
-    today = datetime.now(timezone.utc).date()
+    today = datetime.now(PROFILE_TZ).date()
     counts = fetch_contributions(profile["created"], today)
 
     ASSETS.mkdir(exist_ok=True)
     for theme_name in ("light", "dark"):
         output = ASSETS / f"stats-{theme_name}.svg"
         output.write_text(build_svg(theme_name, profile, counts, today), encoding="utf8", newline="\n")
+    update_card_urls()
 
     streak = compute_streaks(counts, today)
     print(

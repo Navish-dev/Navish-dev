@@ -2,7 +2,7 @@ name: Update GitHub activity
 
 on:
   schedule:
-    - cron: "30 0 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches:
@@ -13,6 +13,9 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-activity
 
 jobs:
   stats:
@@ -33,7 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats-light.svg assets/stats-dark.svg
+          git add README.md assets/stats-light.svg assets/stats-dark.svg
           if git diff --cached --quiet; then
             echo "Activity cards are already current."
           else
