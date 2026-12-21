@@ -3,13 +3,12 @@
 
 The script uses only the Python standard library. It reads public repository
 data from the GitHub REST API and the public contribution calendar, then writes
-two self-contained SVGs (light and dark) and updates their profile URLs.
+two self-contained SVGs (light and dark) to assets/.
 """
 
 from __future__ import annotations
 
 import base64
-import hashlib
 import html
 import json
 import os
@@ -373,22 +372,6 @@ def build_svg(theme_name: str, data: dict, counts: dict[date, int], today: date)
     return "\n".join(parts) + "\n"
 
 
-def update_card_urls() -> None:
-    # GitHub's /raw/ redirect strips query strings. Use the raw host directly
-    # so an updated SVG gets a new cache key without changing its filename.
-    readme = ROOT / "README.md"
-    source = readme.read_text(encoding="utf8")
-    for theme in ("light", "dark"):
-        name = f"stats-{theme}.svg"
-        version = hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()[:12]
-        base = f"https://raw.githubusercontent.com/{LOGIN}/{LOGIN}/main/assets/{name}"
-        pattern = rf'(?<=")(?:assets/{re.escape(name)}|{re.escape(base)})(?:\?v=[a-f0-9]+)?(?=")'
-        source, matches = re.subn(pattern, f"{base}?v={version}", source)
-        if matches != (2 if theme == "light" else 1):
-            raise RuntimeError(f"Unexpected README references to {name}")
-    readme.write_text(source, encoding="utf8", newline="\n")
-
-
 def main() -> int:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     profile = fetch_profile(token)
@@ -399,7 +382,6 @@ def main() -> int:
     for theme_name in ("light", "dark"):
         output = ASSETS / f"stats-{theme_name}.svg"
         output.write_text(build_svg(theme_name, profile, counts, today), encoding="utf8", newline="\n")
-    update_card_urls()
 
     streak = compute_streaks(counts, today)
     print(

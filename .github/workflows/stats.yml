@@ -36,10 +36,17 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/stats-light.svg assets/stats-dark.svg
+          git add assets/stats-light.svg assets/stats-dark.svg
           if git diff --cached --quiet; then
             echo "Activity cards are already current."
           else
             git commit -m "Update GitHub activity cards"
+            # Pin both themes and the fallback to the same immutable revision.
+            # The raw CDN can reuse cached branch URLs even with query strings.
+            revision=$(git rev-parse HEAD)
+            base=https://raw.githubusercontent.com/Navish-dev/Navish-dev
+            sed -E -i "s#${base}/[0-9a-f]{40}/assets/stats-(light|dark)\.svg#${base}/${revision}/assets/stats-\1.svg#g" README.md
+            test "$(grep -Fc "${base}/${revision}/assets/stats-" README.md)" -eq 3
+            git commit -m "Point profile at the refreshed activity cards" -- README.md
             git push
           fi
