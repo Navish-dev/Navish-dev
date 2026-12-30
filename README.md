@@ -73,9 +73,9 @@ I write mostly Python and JavaScript. On the data side I use pandas, NumPy and s
 ## GitHub activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Navish-dev/Navish-dev/f3b1a3af394b71a178b51d7d1e05c7e0a960df67/assets/stats-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Navish-dev/Navish-dev/f3b1a3af394b71a178b51d7d1e05c7e0a960df67/assets/stats-light.svg">
-  <img alt="GitHub activity card with contribution totals, current and longest streaks, most used languages and public repository statistics" src="https://raw.githubusercontent.com/Navish-dev/Navish-dev/f3b1a3af394b71a178b51d7d1e05c7e0a960df67/assets/stats-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Navish-dev/Navish-dev/c41229a4885b379e7e08264e54e747738db3ab63/assets/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Navish-dev/Navish-dev/c41229a4885b379e7e08264e54e747738db3ab63/assets/stats-light.svg">
+  <img alt="GitHub activity card with contribution totals, current and longest streaks, most used languages and public repository statistics" src="https://raw.githubusercontent.com/Navish-dev/Navish-dev/c41229a4885b379e7e08264e54e747738db3ab63/assets/stats-light.svg" width="100%">
 </picture>
 
 ## Contributions
